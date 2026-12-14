@@ -7,7 +7,7 @@ library items. The .NET Android SDK must select both libraries from NuGet and
 put them into the APK. No changes to Skia or Authoring are involved.
 
 Requires .NET 10, the Android workload, Android SDK 36/build-tools, and JDK 21.
-Install those tools separately. The app targets net10.0-android36.1 with minimum
+Install those tools separately. The app targets net11.0-android37.1 with minimum
 API 33 and android-arm64;android-x64. Its Release configuration uses the SDK's
 default trimming and profiled AOT. The manifest is intentionally debuggable in
 both configurations so adb run-as can collect results; this is a test app.
@@ -30,7 +30,7 @@ published package. Restore obtains the normal dependencies from nuget.org.
 Run against an explicitly authorized ARM64 device and repeat on an x64 device:
 
   python3 dav1d-native-tools/android/test-apk.py \
-    tests/CodeBrix.VideoPlayback.Dav1d.AndroidTests/bin/Debug/net10.0-android36.1/com.codebrix.dav1d.tests-Signed.apk \
+    tests/CodeBrix.VideoPlayback.Dav1d.AndroidTests/bin/Debug/net11.0-android37.1/com.codebrix.dav1d.tests-Signed.apk \
     --adb "$HOME/Android/Sdk/platform-tools/adb" --serial DEVICE_SERIAL \
     --result dav1d-native-tools/output/android-arm64/MANAGED-DEBUG.json
 

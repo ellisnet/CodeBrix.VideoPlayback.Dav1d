@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-android36.1</TargetFramework>
+    <TargetFramework>net11.0-android37.1</TargetFramework>
     <SupportedOSPlatformVersion>33.0</SupportedOSPlatformVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <OutputType>Exe</OutputType>
@@ -18,8 +18,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CodeBrix.VideoPlayback.Dav1d.BsdLicenseForever" Version="$(Dav1dPackageVersion)" />
-    <PackageReference Include="CodeBrix.Audio.Android.ApacheLicenseForever" Version="1.0.270.1181" />
-    <PackageReference Include="CodeBrix.Audio.Opus.BsdLicenseForever" Version="1.0.269.1352" />
+    <PackageReference Include="CodeBrix.Audio.Android.ApacheLicenseForever" Version="1.0.341.160" />
+    <PackageReference Include="CodeBrix.Audio.Opus.BsdLicenseForever" Version="1.0.340.1342" />
     <!-- Optional coordinated validation of a Core fix before platform dependency pins are updated. -->
     <PackageReference Include="CodeBrix.Audio.Core.MitLicenseForever" Version="$(AudioCoreVersion)" Condition="'$(AudioCoreVersion)' != ''" />
     <Compile Include="../CodeBrix.VideoPlayback.Dav1d.Tests/Internal/IvfStreamReader.cs" Link="Internal/IvfStreamReader.cs" />
