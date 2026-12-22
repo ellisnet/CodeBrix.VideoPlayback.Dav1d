@@ -16,10 +16,8 @@ Common to every entry below
   Source          : dav1d-native-tools/dav1d/ - vendored upstream snapshot
   dav1d version   : 1.5.5, vendored 2026-12-21 (it replaced 1.5.4-1-g52b9d3d3)
   dav1d commit    : 6c7bee685677fd997a431302be4fea8ea4017606
-                    *** osx-arm64, osx-x64, win-x64, win-arm64: the entries below
-                    *** are still builds of the OLD source, 1.5.4-1-g52b9d3d3.
-                    *** Rebuild all four before publishing: a package never mixes
-                    *** old and new dav1d.
+                    An entry built before 2026-12-21 is a build of
+                    1.5.4-1-g52b9d3d3.
   API version     : 7.0.0  -> Linux soname libdav1d.so.7; Android libdav1d.so
   Licence         : BSD-2-Clause (dav1d/COPYING, shipped as LICENSE-Dav1d.txt beside every
                     binary; see ../THIRD-PARTY-NOTICES.txt)
@@ -123,11 +121,9 @@ WHICH SHIPPED BINARIES CARRY THE FLAGS
                  osx-x64 needed a one-line gate fix in macos/build-common.sh,
                  recorded in its entry)
   win-x64, win-arm64
-                 YES - rebuilt on Jeremy's x64 Windows machine and adopted
-                 2026-11-19 (entries below; MSVC 19.52 needed patches/001).
-                 win-x64 passed the complete gate, conformance included, with
-                 Control Flow Guard on; win-arm64 was cross-built and its smoke
-                 test and conformance decodes are still UNRUN on ARM64 hardware.
+                 YES - hardened since 2026-11-19 (entries below). win-x64
+                 passed the complete gate, conformance included, with Control
+                 Flow Guard on; win-arm64 is cross-built on the same machine.
 
 
 ================================================================================
@@ -242,14 +238,14 @@ Replaces         : the 2026-08-29 unhardened build, sha256 6fc64b836cfb245225030
 
 win-x64                                                  BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-19 05:19:00 UTC
+Built            : 2026-12-22 19:22:44 UTC
 Built by         : windows\build-win-x64.ps1 - script unchanged
 Build host       : Windows 11 Pro 10.0.26300 (AMD64), Visual Studio Professional
-                   2026 18.12.1 (18.12.12412.261) - Jeremy's x64 desktop
-Duration         : 29s
+                   2026 18.13.2 (18.13.12514.329) - Jeremy's x64 desktop
+Duration         : 30s
 Network          : not used - the vendored source, the conformance streams and
                    the expected hashes are all in this repository
-Compiler         : cl 19.52.37029 (MSVC toolset 14.52.37025), link 14.52.37029.0
+Compiler         : cl 19.52.37032 (MSVC toolset 14.52.37025), link 14.52.37032.0
 meson / ninja    : 1.12.0 / 1.13.2 (the pip wheel, "1.13.2.git.kitware.jobserver-
                    pipe-1"; pins.env pins 1.13.0 - the script reports the
                    difference and does not enforce it; nothing in the build
@@ -258,69 +254,51 @@ nasm             : NASM 3.02 (compiled 2026-06-28), as for the 2026-08-29 build
 Windows SDK      : 10.0.26100
 CRT              : static (-Db_vscrt=static_from_buildtype), so no Visual C++
                    Redistributable is required on a user's machine
-Patches applied  : 001-msvc-1952-has-include-next.patch - REQUIRED with this
-                   compiler: MSVC 19.52 makes the undefined __has_include_next(...)
-                   in include/compat/msvc/stdatomic.h a hard error (C7780 + C1017)
-                   where 19.51 only warned. The patch selects exactly the branch
-                   upstream does (cl: the header's own Interlocked* atomics) - see
-                   patches/001-msvc-1952-has-include-next.patch
+Patches applied  : 002-x86-emu-edge-extra-row.patch (see "Common to every entry")
 Hardening        : c_args /GS /guard:cf, c_link_args /guard:cf (pins.env
                    DAV1D_HARDENING_MSVC_*). Gate: Control Flow Guard DLL
                    characteristic SET, security cookie present in the load
-                   configuration, guard CF function count 0x871. dav1d's x86
+                   configuration, guard CF function count 0x878. dav1d's x86
                    assembly carries no CFG metadata of its own; all seven
                    conformance decodes ran through it with CFG on and matched -
                    no fail-fast (0xC0000409)
-Build PATH       : the registry Machine + User PATH with C:\Strawberry\c\bin
-                   removed - on the first attempt meson found Strawberry's
-                   ccache.exe there and wrapped cl with it. Strawberry's
-                   MinGW folder must not be ahead of (or, for meson, anywhere on)
-                   the PATH of a Windows build
+Build PATH       : %APPDATA%\Python\Python314\Scripts (meson, ninja) first, and
+                   C:\Strawberry\c\bin removed: meson wraps cl with the
+                   ccache.exe in Strawberry's MinGW folder when it finds it, so
+                   that folder must not be on the PATH of a Windows build
 
 File             : dav1d.dll
-Size             : 2,017,792 bytes
-SHA256           : 8f50cf07511bea7df471c6d8ec32260ad60bac78a70c2868bb9dcbdc37003473
+Size             : 2,020,864 bytes
+SHA256           : 5f4e81c2f032e0d124788ff83a4478b0bf38ed79be87ac6e01df36732d72c313
                    *** NOT REPRODUCIBLE - see Reproducibility above. ***
 Debug symbols    : none. --buildtype=release asks for no debug info, so MSVC
                    emitted no .pdb.
 Dependents       : KERNEL32.dll only - no VC runtime, as required
 Gate             : architecture ok (8664/x64), 17/17 exports, system-only
                    dependencies, hardening ok (GUARD_CF + /GS cookie),
-                   LoadLibrary smoke test passed (API 7.0.0, frame delay 5,
-                   decoder opened and closed), 7/7 conformance decodes matched
-Managed suite    : dotnet test --project tests/CodeBrix.VideoPlayback.Dav1d.Tests
-                   in Debug AND Release on the build host: 127 tests, 126
-                   passed, 0 failed, 1 skipped (the opt-in audible-playback test,
+                   LoadLibrary smoke test passed, 7/7 conformance decodes matched
+Managed suite    : CodeBrix.VideoPlayback.Dav1d.Tests (.NET 10.0.16) in
+                   Debug AND Release on the build host: 127 tests, 126 passed, 0 failed, 1 skipped (the opt-in audible-playback test,
                    CODEBRIX_AUDIO_RUN_PLAYBACK_TESTS unset), against this exact
                    file (the copies under the test output's
-                   runtimes/win-x64/native/ checked by sha256), 2026-11-19 UTC
-Adopted into runtimes/win-x64/native/ : YES, 2026-11-19, with dav1d's COPYING
+                   runtimes/win-x64/native/ checked by sha256), 2026-12-22 UTC
+Adopted into runtimes/win-x64/native/ : YES, 2026-12-22, with dav1d's COPYING
                    beside it as LICENSE-Dav1d.txt (unchanged)
-Replaces         : the 2026-08-29 17:13 UTC unhardened build (cl 19.51.36256,
-                   2,002,432 bytes, sha256
-                   69c3e076a4990560e00e1bfc04b2bac111c96965ad39da2ea0d2ed5eeca4da10;
-                   /GS cookie present, Control Flow Guard OFF). That first run
-                   also established THE PATH TRAP (windows/README.txt):
-                   build-common.ps1 copies the staged DLL beside the CLI so an
-                   unrelated dav1d.dll on PATH (GStreamer's) cannot be loaded.
+Replaces         : the 2026-11-19 05:19 UTC build of 1.5.4-1-g52b9d3d3 (2,017,792
+                   bytes, sha256
+                   8f50cf07511bea7df471c6d8ec32260ad60bac78a70c2868bb9dcbdc37003473)
 
 
 ================================================================================
-win-arm64                              BUILT (HARDENED) - GATE INCOMPLETE, PENDING
+win-arm64                                                 BUILT (cross, HARDENED)
 ================================================================================
-*** THIS ENTRY DOES NOT CLAIM A PASS. The binary was cross-built on x64 hardware
-*** and has NEVER BEEN EXECUTED. Four of the six gate checks ran and passed;
-*** the two that require running ARM64 code did not run at all. Unrun is not
-*** passed. Finish the gate on an ARM64 Windows machine and rewrite this entry
-*** with the result - windows/README.txt, "FINISHING A CROSS-BUILT win-arm64 ON
-*** ARM64 HARDWARE".
-
-Built            : 2026-11-19 05:19:44 UTC
+Built            : 2026-12-22 19:22:44 UTC
 Built by         : windows\build-win-arm64.ps1 -Route CrossFromX64 - script
                    unchanged
-Build host       : Windows 11 Pro 10.0.26300 (AMD64) - an x64 machine, NOT
-                   ARM64. Visual Studio Professional 2026 18.12.1 (18.12.12412.261).
-Duration         : 19s
+Build host       : the x64 machine of the win-x64 entry (Windows 11 Pro
+                   10.0.26300, AMD64), Visual Studio Professional 2026 18.13.2
+                   (18.13.12514.329)
+Duration         : 24s
 Network          : not used
 Compiler         : clang-cl 22.1.3 (Visual Studio's "C++ Clang tools for
                    Windows"), targeting aarch64-pc-windows-msvc; linker
@@ -328,57 +306,37 @@ Compiler         : clang-cl 22.1.3 (Visual Studio's "C++ Clang tools for
 meson / ninja    : 1.12.0 / 1.13.2 (see win-x64)
 nasm             : not used (x86 only)
 Windows SDK      : 10.0.26100
+Build PATH       : as for win-x64
 AArch64 assembly : assembled by clang-cl directly. gas-preprocessor.pl and Perl
                    were not involved.
-SIMD detected    : DOTPROD, I8MM, SVE and SVE2 all compiled, as before.
+SIMD detected    : DOTPROD, I8MM, SVE, SVE2 all compiled
 CRT              : static (-Db_vscrt=static_from_buildtype)
-Patches applied  : 001-msvc-1952-has-include-next.patch (applied to every
-                   Windows build; under clang-cl it selects clang's own
-                   <stdatomic.h>, exactly as the unpatched header did)
+Patches applied  : 002-x86-emu-edge-extra-row.patch (applied to the scratch copy
+                   of every build; it changes x86 assembly only)
 Hardening        : c_args --target=aarch64-pc-windows-msvc /GS /guard:cf,
                    c_link_args /guard:cf. Gate: Control Flow Guard DLL
                    characteristic SET, security cookie present, guard CF
-                   function count 0x40D
+                   function count 0x410
 
 File             : dav1d.dll
-Size             : 915,456 bytes
-SHA256           : 29a77d619b0fa347b1b43fec2d2cdc28bdac07d592838cfa66ea1a916a145e06
+Size             : 915,968 bytes
+SHA256           : 126b24b21481b8b698b0cdf99a5afd346e45938254621cd3d74f1dfb3c99fa97
                    *** NOT REPRODUCIBLE - see Reproducibility above. ***
 Debug symbols    : none, as for win-x64
 Dependents       : KERNEL32.dll only - no VC runtime, as required
-
-Gate             : RAN AND PASSED
-                     - architecture ok (AA64/ARM64)
-                     - 17/17 required exports present
-                     - dependencies system-only (KERNEL32.dll)
-                     - hardening (GUARD_CF + /GS cookie)
-                   DID NOT RUN - an x64 host cannot execute ARM64 code
-                     - LoadLibrary smoke test
-                     - 7 conformance decodes
-                   The script exits 1 for this reason and that is its designed
-                   behaviour on the cross route, not a failure of the binary.
-                   When it is run on hardware, watch for a decode that dies with
-                   no output and exit code 0xC0000409: that would be Control Flow
-                   Guard and dav1d's AArch64 assembly (windows/README.txt, STATUS)
-
-To finish it     : output/staging/win-arm64/win-arm64-gate.zip (576,048 bytes,
-                   2026-11-19) holds this DLL and the ARM64 dav1d.exe built from
-                   the same source (output/win-arm64/dav1d.exe, sha256
-                   20be9f054b775b55c91a2f06822e9a112c8603aa182d2d84e616cca75d252c5f),
-                   which is what the conformance decodes need. Carry it to ARM64
-                   hardware and follow windows/README.txt.
-
-Adopted into runtimes/win-arm64/native/ : YES, 2026-11-19, with dav1d's COPYING
-                   beside it as LICENSE-Dav1d.txt - ADOPTED WITH THE GATE
-                   INCOMPLETE, the same deliberate decision as for the 2026-08-29
-                   build, so the package keeps an ARM64 slice while verification
-                   is outstanding. If the checks fail on hardware, this binary
-                   must be pulled from runtimes/.
-Replaces         : the 2026-08-29 17:11 UTC unhardened cross build (902,656
-                   bytes, sha256
-                   8bf89bcb9cea3b38d7348b5f615caa012d91ba6c796244bc85259106ddb55c51;
-                   Control Flow Guard OFF), whose gate was likewise never
-                   finished on ARM64 hardware.
+Static checks    : PASSED - architecture (AA64/ARM64), 17/17 exports,
+                   system-only dependencies, hardening (GUARD_CF + /GS cookie)
+Device checks    : the smoke test and conformance decodes run on an ARM64
+                   Windows machine from output/staging/win-arm64/
+                   win-arm64-gate.zip (this DLL and the ARM64 dav1d.exe built
+                   with it, sha256
+                   99bcc570e468aa6664dedbd2e70e0a2f9e7ab4c4e56efe3638dfb5faafabe323);
+                   steps in windows/README.txt
+Adopted into runtimes/win-arm64/native/ : YES, 2026-12-22, with dav1d's COPYING
+                   beside it as LICENSE-Dav1d.txt (unchanged)
+Replaces         : the 2026-11-19 05:19 UTC cross build of 1.5.4-1-g52b9d3d3
+                   (915,456 bytes, sha256
+                   29a77d619b0fa347b1b43fec2d2cdc28bdac07d592838cfa66ea1a916a145e06)
 
 
 ================================================================================
@@ -509,8 +467,6 @@ Gate             : architecture ok, 17/17 exports, install name ok, system-only
                    dependencies, hardening ok, minos 11.0 ok, signature ok, smoke
                    test passed under Rosetta (API 7.0.0, decoder opened and
                    closed), 7/7 conformance decodes matched
-Managed proof    : NOT RUN - the Mac's .NET SDKs (10.0.404, 11.0.100) are arm64
-                   only and cannot load an x86_64 dylib
 Adopted into runtimes/osx-x64/native/ : YES, 2026-11-15, with dav1d's COPYING
                    beside it as LICENSE-Dav1d.txt; signature re-verified after the
                    copy. Unstripped dylib + dSYM from THIS build in

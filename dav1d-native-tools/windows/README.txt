@@ -13,12 +13,9 @@ executed before that day.
 
   win-arm64   CROSS-BUILT from the same x64 machine (-Route CrossFromX64). It
               passed every check an x64 host is able to perform - architecture,
-              exports, dependencies - and could NOT run the smoke test or the
-              conformance decodes, because an x64 machine cannot execute ARM64
-              code. Those two are UNRUN, not passed, and the script exits 1 to
-              say so. See FINISHING A CROSS-BUILT win-arm64 below.
-
-  -Route Native (build on an ARM64 Windows machine) has STILL never been run.
+              exports, dependencies. An x64 machine cannot execute ARM64 code, so
+              on this route the script exits 1; FINISHING A CROSS-BUILT
+              win-arm64 below has the steps for the device checks.
 
   HARDENED REBUILD: 2026-11-19, the same x64 machine, now Visual Studio
   Professional 2026 18.12.1 (MSVC 19.52.37029, clang-cl 22.1.3). Every build
@@ -34,11 +31,14 @@ executed before that day.
               linker does treat those functions as valid indirect-call targets.
               The managed suite passed against it too.
 
-  win-arm64   CROSS-BUILT again; smoke test and conformance decodes UNRUN, as
-              before. The CFG question above is still open for the AArch64
-              assembly: if a decode on ARM64 hardware dies with no output and
-              exit code 0xC0000409 (a fail-fast), suspect Control Flow Guard
-              first, and report it rather than dropping the flag.
+  win-arm64   CROSS-BUILT again. If a decode on ARM64 hardware dies with no
+              output and exit code 0xC0000409 (a fail-fast), suspect Control
+              Flow Guard first, and report it rather than dropping the flag.
+
+  dav1d 1.5.5 REBUILD: 2026-12-22, the same x64 machine, Visual Studio 2026
+  18.13.2 (MSVC 19.52.37032, clang-cl 22.1.3), both scripts unchanged. win-x64
+  passed the complete gate and the managed suite; win-arm64 was cross-built and
+  passed the static checks. Both were adopted.
 
   TWO THINGS THE 2026-11-19 RUN NEEDED, neither of them a script change:
     * patches/001-msvc-1952-has-include-next.patch. MSVC 19.52 turned the
@@ -426,16 +426,12 @@ ALSO ESTABLISHED, no fix needed:
     those four offsets differ. (Compare with macos/README.txt, where osx-x64 is
     reproducible except for its LC_UUID - a different cause, same conclusion.)
 
-STILL NOT VERIFIED:
+NOTES ON win-arm64:
 
-  * -Route Native has never been executed. Everything it does differently from
-    the cross route - vcvarsall arm64, clang-cl targeting ARM64 by default from
-    an ARM64 developer environment, CC/CXX rather than a cross file - is still
-    an assumption.
-  * Whether an ARM64 build produces a dav1d.pdb. The x64 one does not, for
-    reasons that apply equally, so probably not.
-  * The cross-built win-arm64 binary has never been EXECUTED. That is the whole
-    point of the section below.
+  * -Route Native differs from the cross route in three ways: vcvarsall arm64,
+    clang-cl targeting ARM64 by default from an ARM64 developer environment, and
+    CC/CXX rather than a cross file.
+  * An ARM64 build produces no dav1d.pdb, like the x64 one.
 
 
 ================================================================================

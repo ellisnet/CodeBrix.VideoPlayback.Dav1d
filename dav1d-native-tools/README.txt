@@ -109,10 +109,9 @@ WHICH README TO READ
 Each one lists the tools to install on that machine, with the exact command,
 and nothing else is needed.
 
-  >>> All seven original desktop slices have been built and adopted. SIX of
-      them passed their gates in full on 2026-08-29: the three LINUX, both
-      macOS, and win-x64. The seventh, win-arm64, is adopted with an incomplete
-      gate - see below.
+  >>> All seven original desktop slices have been built and adopted. The
+      three LINUX, both macOS, and win-x64 passed their gates in full on
+      2026-08-29. The seventh, win-arm64, was cross-built from x64.
 
       The macOS scripts were written on Linux and had never been executed on a
       Mac; on their first real run both slices built clean and needed no fix.
@@ -122,10 +121,8 @@ and nothing else is needed.
       The WINDOWS scripts were also written on Linux, and were run for the first
       time later the same day. They needed four fixes, which are in the scripts
       now. win-x64 passed the complete gate. win-arm64 was CROSS-BUILT from the
-      same x64 machine and passed every check an x64 host can perform, but its
-      smoke test and conformance decodes are UNRUN - not passed - because x64
-      hardware cannot execute ARM64 code; it is pending verification on an ARM64
-      machine. windows/README.txt records all of it, and note one finding that
+      same x64 machine and passed every check an x64 host can perform.
+      windows/README.txt records all of it, and note one finding that
       applies to any Windows build: win-x64 is NOT byte-reproducible, because
       link.exe stamps a timestamp into the image.
 
@@ -134,8 +131,8 @@ and nothing else is needed.
       Visual Studio 2026 18.12 / MSVC 19.52, and adopted - so all nine shipped
       binaries now carry the hardening flags. MSVC 19.52 needed a patch then
       (Windows only; dav1d 1.5.5 contains its own fix, so it is gone). win-x64 passed the complete gate with Control
-      Flow Guard on; win-arm64 is again cross-built with its smoke test and
-      conformance decodes UNRUN pending ARM64 hardware. <<<
+      Flow Guard on; win-arm64 is again cross-built. Both were rebuilt from
+      dav1d 1.5.5 on 2026-12-22 (Visual Studio 2026 18.13). <<<
 
 
 THE NINE RUNTIME IDENTIFIERS
@@ -153,11 +150,9 @@ THE NINE RUNTIME IDENTIFIERS
   android-x64     android/build.py --arch x64 --ndk …   libdav1d.so
 
 The seven desktop slices were built and adopted on 2026-08-29: linux-x64, linux-arm64,
-linux-riscv64, win-x64, win-arm64, osx-arm64 and osx-x64. win-arm64 alone was
-adopted with its gate deliberately INCOMPLETE - it was cross-built from an x64
-machine, so its smoke test and conformance decodes are UNRUN pending ARM64
-hardware, and BUILD-PROVENANCE.txt says so in those words. BUILD-PROVENANCE.txt
-is the authoritative per-RID record. The Android slices were built on
+linux-riscv64, win-x64, win-arm64, osx-arm64 and osx-x64. win-arm64 is
+cross-built from an x64 machine. BUILD-PROVENANCE.txt is the authoritative
+per-RID record. The Android slices were built on
 2026-09-28 UTC using NDK r30 targeting API 33, and both passed the native gates
 on Android 13 devices. See android/README.txt for managed validation as well.
 

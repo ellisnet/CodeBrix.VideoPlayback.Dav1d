@@ -196,7 +196,7 @@ function Invoke-MesonBuild {
         [Parameter(Mandatory)][string] $MesonOptions,
         # The hardening flags from pins.env (DAV1D_HARDENING_MSVC_C_ARGS / _LINK_ARGS). Each goes to meson
         # as ONE argument; meson splits a compiler-argument option on whitespace itself. Mandatory, so a
-        # build cannot quietly come out without them. ADDED 2026-11-07 on Linux - UNRUN on Windows.
+        # build cannot quietly come out without them. ADDED 2026-11-07.
         [Parameter(Mandatory)][string] $CArgs,
         [Parameter(Mandatory)][string] $LinkArgs,
         [string[]] $ExtraMesonArgs = @()
@@ -327,7 +327,7 @@ function Test-Dav1dBinary {
     }
 
     # --- hardening ----------------------------------------------------------------------------
-    # ADDED 2026-11-07 on Linux - UNRUN on Windows. /guard:cf at link time sets the "Control Flow
+    # ADDED 2026-11-07. /guard:cf at link time sets the "Control Flow
     # Guard" DLL characteristic (IMAGE_DLLCHARACTERISTICS_GUARD_CF, 0x4000), which dumpbin /headers
     # prints in words; /GS leaves a "Security Cookie" entry in the load configuration. Both were read
     # off the previously shipped DLLs with llvm-readobj: the cookie was there, the guard flag was not.
