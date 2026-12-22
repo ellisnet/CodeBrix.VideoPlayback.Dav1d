@@ -26,27 +26,26 @@ Verify any file two ways:
         readelf -n ../../src/CodeBrix.VideoPlayback.Dav1d/runtimes/<rid>/native/libdav1d.so
      macOS: the LC_UUID equals the shipped dylib's (dwarfdump --uuid).
 
-Build-ids of the stored Linux binaries (each verified equal to its shipped
-twin's on 2026-09-01; linux-x64, linux-arm64 and linux-riscv64 replaced by their hardened rebuilds and verified
-again on 2026-11-07):
+Build-ids of the stored Linux binaries (the dav1d 1.5.5 rebuilds of 2026-12-22
+UTC; each verified equal to its shipped twin's on 2026-12-22):
 
-  linux-x64      6bf236a21bab8507ccc7c9a3d2b3037206deacea
-  linux-arm64    e058e680b85b0623f52db9343532d240e82318e9
-  linux-riscv64  92a3ca82a7f4dd91ee2c332d0099e329e3b76af0
+  linux-x64      971b844c5694d1ef34f3e29b777a397455defe64
+  linux-arm64    3ddda1f6f4b449d43879bac56f16a3b5928235b1
+  linux-riscv64  e34496d0319bc1f164ac3339485d1a032f882790
 
-Build-ids of the Android binaries (hardened rebuilds adopted 2026-11-07; verified against their shipped twins on
-2026-09-28 UTC; each unstripped binary includes DWARF debug information):
+Build-ids of the Android binaries (the dav1d 1.5.5 rebuilds of 2026-12-22 UTC;
+each verified equal to its shipped twin's on 2026-12-22; each unstripped binary
+includes DWARF debug information):
 
-  android-arm64  540675ea38b3877aaed0fcacb6126849d867e83c
-  android-x64    6ef111f4cb0179531b8337d19d6c9b5a27c2e99f
+  android-arm64  3588e541be825dc7a2f6fdea112c95ea7a943d53
+  android-x64    e9fd89cf2d52c4fef6f96f1098c07d34f2cd64d0
 
-LC_UUIDs of the stored macOS slices (the hardened rebuilds adopted 2026-11-15;
-each verified equal to its shipped twin's and its .dSYM's that day, when these
-files were copied here from the Mac's output/ tree - they replace the
-2026-08-29 builds, 70E56A37-... and 134196EB-..., stored here on 2026-09-05):
+LC_UUIDs of the stored macOS slices (the dav1d 1.5.5 rebuilds adopted
+2026-12-22; each verified equal to its shipped twin's and its .dSYM's that day;
+they replace the 2026-11-15 builds, 925C13BD-... and C60E7725-...):
 
-  osx-arm64      925C13BD-ECDC-341A-A749-06398AB11E3D
-  osx-x64        C60E7725-8746-3072-B1E1-2591D7F6C260
+  osx-arm64      6DDF1051-9C8D-3E38-9472-E8A5DA71B78C
+  osx-x64        47707F0E-BD7B-3F84-8E19-0CF54F0320B2
 
 For each RID the unstripped dylib, its .dSYM and the shipped
 runtimes/<rid>/native/libdav1d.dylib all print that one UUID, and the dylib's

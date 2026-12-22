@@ -342,46 +342,45 @@ Replaces         : the 2026-11-19 05:19 UTC cross build of 1.5.4-1-g52b9d3d3
 ================================================================================
 osx-arm64                                                BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-15 18:01:43 UTC (2026-11-15 10:01 Pacific)
+Built            : 2026-12-22 20:19:31 UTC (2026-12-22 12:19 Pacific)
 Built by         : macos/build-osx-arm64.sh (native build) - script unchanged
-Build host       : Jeremy's Apple Silicon Mac, macOS 27.2.1 (26B131, arm64),
-                   Xcode 27.2 (27B52)
-Duration         : 7s
+Build host       : Jeremy's Apple Silicon Mac, macOS 27.3 (26C62, arm64),
+                   Xcode 27.3 (27C47)
+Duration         : 6s
 Network          : not used - the vendored source, the test vectors and the
                    expected hashes are all files in this repository
-Compiler         : Apple clang version 21.0.0 (clang-2100.4.1.1)
+Compiler         : Apple clang version 21.0.0 (clang-2100.5.3.3)
 Assembler        : clang's integrated assembler (dav1d's AArch64 SIMD is GNU-as
                    syntax, which clang accepts; nasm is not involved)
 meson / ninja    : 1.12.1 / 1.13.2 (Homebrew; both newer than the pinned
                    1.12.0 / 1.13.0, with no observed effect)
-Source           : dav1d 1.5.4 (1.5.4-1-g52b9d3d3, commit 52b9d3d3), API 7.0.0,
-                   no patches - unchanged from the 2026-08-29 build
+Source           : dav1d 1.5.5 (commit 6c7bee68), API 7.0.0, plus
+                   patches/002-x86-emu-edge-extra-row.patch (applied to the scratch
+                   copy of every build; it changes x86 assembly only)
 c_args           : -fstack-protector-strong -D_FORTIFY_SOURCE=2
                    (pins.env DAV1D_HARDENING_DARWIN_C_ARGS)
 Hardening        : ___stack_chk_fail imported (required, [ok]); fortified
-                   ___memcpy_chk (reported). The imports are the same as the
-                   2026-08-29 build's; the -strong level shows in the code:
-                   ___stack_chk_fail call sites (otool -tvV) 80 -> 102.
+                   ___memcpy_chk (reported). ___stack_chk_fail call sites
+                   (otool -tvV): 104.
 
 File             : libdav1d.dylib      install name @rpath/libdav1d.dylib
 Size (shipped)   : 810,224 bytes (stripped, install name set, ad-hoc signed).
                    BUILD-INFO.txt says 814,816: the script measures before
                    install_name_tool and the re-sign (the 2026-08-29 entries
                    carried the same pre-sign figure)
-Size (unstripped): 928,720 bytes
-Size (gz staged) : 367,170 bytes
-SHA256           : 7f30710bcc3d57a1cb350336b95410db876e41cebf5b5176bd4368d28b6f1f15
-SHA256 unstripped: fdd9af7d3418d1631a14d4414b65e55821ee9072ab3ba84fb8fba245a103323a
-LC_UUID          : 925C13BD-ECDC-341A-A749-06398AB11E3D (stable across runs;
+Size (unstripped): 928,992 bytes
+Size (gz staged) : 368,765 bytes
+SHA256           : e9067618f3bfb06b8ed6ba288babc5d2b7a2292ab88cfef3befa6b6a173607a1
+SHA256 unstripped: 25c67b55b390c58a6fd23154524f1f2566f1ac8e8288803f282b99d6944e5683
+LC_UUID          : 6DDF1051-9C8D-3E38-9472-E8A5DA71B78C (stable across runs;
                    equal in the shipped dylib, the unstripped one and the dSYM)
 Deployment target: 11.0  (checked by the gate, not merely requested)
 Dependencies     : /usr/lib/libSystem.B.dylib only
 Exports          : the same 20 symbols as the 2026-08-29 build (17 required)
 Signature        : ad-hoc (codesign --sign -), applied after strip and
                    install_name_tool because both invalidate a signature
-SIMD present     : yes - 1,443 NEON/SVE/DOTPROD symbols in the unstripped binary
-                   (the same count as 2026-08-29)
-Reproducibility  : built twice from scratch on 2026-11-15; the stripped and the
+SIMD present     : yes - 1,445 NEON/SVE/DOTPROD symbols in the unstripped binary
+Reproducibility  : built twice from scratch on 2026-12-22; the stripped and the
                    unstripped dylib were byte-identical both times
 Gate             : architecture ok, 17/17 exports, install name ok, system-only
                    dependencies, hardening ok, minos 11.0 ok, signature ok, smoke
@@ -389,37 +388,28 @@ Gate             : architecture ok, 17/17 exports, install name ok, system-only
                    conformance decodes matched
 Managed proof    : dotnet test (127 tests: 126 passed, 0 failed, 1 skipped - the
                    opt-in audible-playback test) in Debug AND Release on the build
-                   host (.NET SDK 11.0.100, net10.0 test host, arm64), against this
+                   host (.NET SDK 11.0.101, net10.0 test host, arm64), against this
                    exact file (sha256 of the copy in the test output's
                    runtimes/osx-arm64/native/ checked; no stray dylib in the bin
-                   root), 2026-11-15
-Adopted into runtimes/osx-arm64/native/ : YES, 2026-11-15, with dav1d's COPYING
+                   root), 2026-12-22
+Adopted into runtimes/osx-arm64/native/ : YES, 2026-12-22, with dav1d's COPYING
                    beside it as LICENSE-Dav1d.txt; signature re-verified after the
                    copy. Unstripped dylib + dSYM in ../unstripped/osx-arm64/.
-Replaces         : the 2026-08-29 15:58 UTC build (sha256 3d35c38606a5...82f2,
-                   LC_UUID 70E56A37-E2AB-304E-A4B2-C0C6EC4F3FE6; Apple clang's
-                   default plain -fstack-protector)
+Replaces         : the 2026-11-15 18:01 UTC build of 1.5.4-1-g52b9d3d3 (sha256
+                   7f30710bcc3d...1f15, LC_UUID
+                   925C13BD-ECDC-341A-A749-06398AB11E3D)
 
 
 ================================================================================
 osx-x64                                                  BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-15 18:02:48 UTC (2026-11-15 10:02 Pacific)
+Built            : 2026-12-22 20:18:49 UTC (2026-12-22 12:18 Pacific)
 Built by         : macos/build-osx-x64.sh (cross-compiled on the same Apple
-                   Silicon Mac via macos/crossfile-x86_64.txt)
-Script fix       : the first run that day built cleanly but STOPPED, silently,
-                   in the gate right after the hardening check: no ___*_chk
-                   import exists in this slice (none in the 2026-08-29 one
-                   either), so the pipeline collecting them in
-                   macos/build-common.sh (step 3b) exited 1 and set -euo pipefail
-                   ended the script (the ERR trap is not inherited by functions,
-                   so nothing was printed). Fixed with `|| true` - "none" is a
-                   valid result there, as the comment beside it always said -
-                   and the script re-run from scratch; this entry is that run.
+                   Silicon Mac via macos/crossfile-x86_64.txt) - script unchanged
 Build host       : the same Mac as osx-arm64 above - no Intel Mac used
-Duration         : 28s
+Duration         : 23s
 Network          : not used - as osx-arm64 above
-Compiler         : Apple clang version 21.0.0 (clang-2100.4.1.1) -arch x86_64
+Compiler         : Apple clang version 21.0.0 (clang-2100.5.3.3) -arch x86_64
 meson / ninja    : 1.12.1 / 1.13.2
 nasm             : NASM 3.02 (compiled 2026-06-29, Homebrew) - the same nasm as
                    2026-08-29, and the cause of the LC_UUID instability below
@@ -429,24 +419,24 @@ Rosetta 2        : present and used - the smoke test and the seven conformance
 Source           : as osx-arm64 above
 c_args           : -fstack-protector-strong -D_FORTIFY_SOURCE=2
 Hardening        : ___stack_chk_fail imported (required, [ok]); fortified
-                   imports: none (as in the 2026-08-29 build - Apple's checked
-                   variants appear only where the compiler cannot prove a copy
-                   safe). ___stack_chk_fail call sites (otool -tvV) 49 -> 70.
+                   imports: none (as in every build of this slice - Apple's
+                   checked variants appear only where the compiler cannot prove a
+                   copy safe). ___stack_chk_fail call sites (otool -tvV): 72.
 
 File             : libdav1d.dylib      install name @rpath/libdav1d.dylib
-Size (shipped)   : 1,750,448 bytes (stripped, install name set, ad-hoc signed).
-                   BUILD-INFO.txt says 1,736,600 - measured before the signature
+Size (shipped)   : 1,754,608 bytes (stripped, install name set, ad-hoc signed).
+                   BUILD-INFO.txt says 1,740,728 - measured before the signature
                    was added, as for osx-arm64
-Size (unstripped): 2,495,832 bytes
-Size (gz staged) : 716,540 bytes
-SHA256           : a32d9ab2aa808147f56e0f8cedcb35e5ea76cf3fc77a14cc638363ce6b429c9c
+Size (unstripped): 2,502,672 bytes
+Size (gz staged) : 718,519 bytes
+SHA256           : 04a05bc759b825174c00d42c8d9f00436fdc789e0cff93e63aee0e11b9bc46bc
                    *** ONE BUILD, NOT THE SOURCE - see Reproducibility below: a
                    rebuild may legitimately differ in LC_UUID + signature. ***
-SHA256 unstripped: 45e7a98d4f68672d95e2670dbaafa0539272f5b0778308a91c42fbd84ca42550
-LC_UUID          : C60E7725-8746-3072-B1E1-2591D7F6C260 (equal in the shipped
+SHA256 unstripped: 81c3492e96c7958e8b08cf6caa493cc14ff3e675db341616ec8701385e106ee9
+LC_UUID          : 47707F0E-BD7B-3F84-8E19-0CF54F0320B2 (equal in the shipped
                    dylib, the stored unstripped one and the dSYM - they are the
                    same build; NOT stable across rebuilds)
-Deployment target: 11.0  (checked by the gate; the 46 `ld: warning: no platform
+Deployment target: 11.0  (checked by the gate; the 47 `ld: warning: no platform
                    load command found in ... .obj` messages during the link come
                    from nasm objects carrying no LC_BUILD_VERSION and do not
                    affect the finished dylib)
@@ -454,9 +444,8 @@ Dependencies     : /usr/lib/libSystem.B.dylib only
 Exports          : the same 20 symbols as the 2026-08-29 build (17 required)
 Signature        : ad-hoc (codesign --sign -). Required explicitly here: unlike
                    arm64, the linker does NOT ad-hoc sign x86_64 output.
-SIMD present     : yes - 9,318 AVX2/AVX-512/SSE symbols in the unstripped binary
-                   (the same count as 2026-08-29)
-Reproducibility  : not re-measured on 2026-11-15. On 2026-08-29 six from-scratch
+SIMD present     : yes - 9,349 AVX2/AVX-512/SSE symbols in the unstripped binary
+Reproducibility  : not re-measured on 2026-12-22. On 2026-08-29 six from-scratch
                    runs alternated between two sha256 values differing in exactly
                    76 bytes (the 16-byte LC_UUID and 60 signature bytes covering
                    it), all code and data identical: nasm 3.02 varies whether it
@@ -467,13 +456,14 @@ Gate             : architecture ok, 17/17 exports, install name ok, system-only
                    dependencies, hardening ok, minos 11.0 ok, signature ok, smoke
                    test passed under Rosetta (API 7.0.0, decoder opened and
                    closed), 7/7 conformance decodes matched
-Adopted into runtimes/osx-x64/native/ : YES, 2026-11-15, with dav1d's COPYING
+Managed proof    : none - no x64 .NET runtime on the build host
+Adopted into runtimes/osx-x64/native/ : YES, 2026-12-22, with dav1d's COPYING
                    beside it as LICENSE-Dav1d.txt; signature re-verified after the
                    copy. Unstripped dylib + dSYM from THIS build in
                    ../unstripped/osx-x64/ (LC_UUID matched, above).
-Replaces         : the 2026-08-29 15:58 UTC build (sha256 a823a1bc794c...3f27,
-                   LC_UUID 134196EB-C570-3C80-AFAB-11581155E80C; Apple clang's
-                   default plain -fstack-protector)
+Replaces         : the 2026-11-15 18:02 UTC build of 1.5.4-1-g52b9d3d3 (sha256
+                   a32d9ab2aa80...9c9c, LC_UUID
+                   C60E7725-8746-3072-B1E1-2591D7F6C260)
 
 ================================================================================
 android-arm64 and android-x64 - dav1d 1.5.5

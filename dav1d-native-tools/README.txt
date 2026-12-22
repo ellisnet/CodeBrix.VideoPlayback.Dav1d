@@ -132,7 +132,8 @@ and nothing else is needed.
       binaries now carry the hardening flags. MSVC 19.52 needed a patch then
       (Windows only; dav1d 1.5.5 contains its own fix, so it is gone). win-x64 passed the complete gate with Control
       Flow Guard on; win-arm64 is again cross-built. Both were rebuilt from
-      dav1d 1.5.5 on 2026-12-22 (Visual Studio 2026 18.13). <<<
+      dav1d 1.5.5 on 2026-12-22 (Visual Studio 2026 18.13), and so were both
+      macOS slices the same day (Xcode 27.3), both passing the full gate. <<<
 
 
 THE NINE RUNTIME IDENTIFIERS

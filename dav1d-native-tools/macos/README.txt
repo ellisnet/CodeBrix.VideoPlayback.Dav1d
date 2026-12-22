@@ -31,6 +31,16 @@ HARDENED REBUILD, 2026-11-15 - both slices rebuilt with the hardening flags
   codesign, so it is not the shipped size; the shipped sizes are above and in
   ../BUILD-PROVENANCE.txt.)
 
+DAV1D 1.5.5 REBUILD, 2026-12-22 - both slices rebuilt from dav1d 1.5.5 plus
+patches/002-x86-emu-edge-extra-row.patch on the same Mac and adopted; both
+scripts ran unchanged:
+
+  Build machine : macOS 27.3, Xcode 27.3, Apple clang 21.0.0 (clang-2100.5.3.3)
+  Tools         : meson 1.12.1, ninja 1.13.2, nasm 3.02, Rosetta 2 present
+  osx-arm64     : 6s, 810,224 bytes shipped, gate fully passed, byte-identical
+                  across two runs
+  osx-x64       : 23s, 1,754,608 bytes shipped, gate fully passed
+
 Two things the first run taught us, both harmless but both surprising the first time
 you see them - read WHAT HAS AND HAS NOT BEEN VERIFIED before worrying about
 either:
@@ -402,7 +412,24 @@ ADOPTING A BUILT BINARY INTO THE PACKAGE
 
   5. Run the managed test suite before publishing.
 
-WHAT WAS ADOPTED ON 2026-11-15 (THE CURRENT FILES)
+WHAT WAS ADOPTED ON 2026-12-22 (THE CURRENT FILES)
+--------------------------------------------------------------------------------
+The dav1d 1.5.5 rebuilds, copied exactly as described above; after the copy the
+sha256, `codesign -v` and the LC_UUID (equal across shipped dylib, unstripped
+dylib and .dSYM) were checked:
+
+  src/CodeBrix.VideoPlayback.Dav1d/runtimes/osx-arm64/native/libdav1d.dylib
+      sha256 e9067618f3bfb06b8ed6ba288babc5d2b7a2292ab88cfef3befa6b6a173607a1
+      810,224 bytes
+  src/CodeBrix.VideoPlayback.Dav1d/runtimes/osx-x64/native/libdav1d.dylib
+      sha256 04a05bc759b825174c00d42c8d9f00436fdc789e0cff93e63aee0e11b9bc46bc
+      1,754,608 bytes   (one build - see WHAT HAS AND HAS NOT BEEN VERIFIED)
+
+Their unstripped dylibs and .dSYM bundles are in ../unstripped/<rid>/. The
+managed suite passed against the osx-arm64 file (Debug and Release); there is no
+x64 .NET runtime on the Mac to run it for osx-x64.
+
+WHAT WAS ADOPTED ON 2026-11-15 (SUPERSEDED 2026-12-22)
 --------------------------------------------------------------------------------
 The hardened rebuilds, copied exactly as described above and re-verified after
 the copy (byte-identical to output/, arch, install name, minos 11.0,
