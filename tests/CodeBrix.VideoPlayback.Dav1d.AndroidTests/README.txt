@@ -44,7 +44,7 @@ An optional `adb -s DEVICE_SERIAL uninstall com.codebrix.dav1d.tests` removes
 the test app after testing.
 
 Checks use public APIs and the existing synthetic IVF/WebM assets:
-  * native version 1.5.4 / API 7.0.0, loaded by Android's native loader;
+  * native version 1.5.5 / API 7.0.0, loaded by Android's native loader;
   * all seven conformance hashes, twice with Flush between runs;
   * four native decoder workers, forced collections while compressed inputs
     and pictures can still be referenced by native code;

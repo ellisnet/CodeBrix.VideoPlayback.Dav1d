@@ -26,7 +26,7 @@ internal static unsafe partial class Dav1dNative
         Dav1dLibrary.EnsureResolverInstalled();
     }
 
-    /// <summary>Returns the library's version string, for example "1.5.4". The string is owned by the library.</summary>
+    /// <summary>Returns the library's version string, for example "1.5.5". The string is owned by the library.</summary>
     /// <returns>A pointer to a null-terminated UTF-8 string.</returns>
     [LibraryImport(Dav1dLibrary.LibraryName, EntryPoint = "dav1d_version")]
     internal static partial IntPtr GetVersion();

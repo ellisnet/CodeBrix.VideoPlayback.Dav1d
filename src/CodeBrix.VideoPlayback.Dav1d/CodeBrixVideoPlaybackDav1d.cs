@@ -112,7 +112,7 @@ public static class CodeBrixVideoPlaybackDav1d
     }
 
     /// <summary>
-    /// The version of the native dav1d library that was loaded, for example "1.5.4".
+    /// The version of the native dav1d library that was loaded, for example "1.5.5".
     /// </summary>
     /// <remarks>Loads the native library if it is not loaded yet.</remarks>
     /// <exception cref="Dav1dException">The native library could not be loaded.</exception>

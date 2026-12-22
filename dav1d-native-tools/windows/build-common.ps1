@@ -156,8 +156,8 @@ This script does not install anything for you. See README.txt, PREREQUISITES.
 
 # ---------------------------------------------------------------------------------------------
 # Build. The vendored source is copied to a scratch directory and built there, so ..\dav1d is
-# never written to and stays a verifiable, unmodified upstream snapshot. Patches (there are none
-# as of 2026-08-28) are applied to the copy.
+# never written to and stays a verifiable, unmodified upstream snapshot. Patches (see
+# ..\patches\README.txt) are applied to the copy.
 # ---------------------------------------------------------------------------------------------
 function Copy-SourceToScratch {
     param(

@@ -20,8 +20,8 @@ version floor and install instructions, in the platform README that needs it.
 The purpose is that these libraries can be rebuilt years from now from this
 repository alone, with nothing that may have disappeared in the meantime.
 
-    dav1d/              the vendored dav1d source snapshot - 1.5.4 plus one
-                        commit - with its COPYING and an UPSTREAM.txt naming the
+    dav1d/              the vendored dav1d source snapshot - release 1.5.5 -
+                        with its COPYING and an UPSTREAM.txt naming the
                         commit, tag, date and URL. This is what gets compiled;
                         never a clone.
     linux/              the container route (digest-pinned images) and the bare

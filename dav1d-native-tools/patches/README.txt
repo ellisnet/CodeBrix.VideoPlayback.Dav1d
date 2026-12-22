@@ -2,20 +2,15 @@
 dav1d-native-tools/patches - local changes to the vendored dav1d source
 ================================================================================
 
-AS OF 2026-11-19 THIS FOLDER HOLDS ONE PATCH:
+THIS FOLDER HOLDS ONE PATCH:
 
-  001-msvc-1952-has-include-next.patch
-      Windows only in effect. MSVC 19.52 (Visual Studio 2026 18.12) rejects
-      include/compat/msvc/stdatomic.h's
-          #if defined(__clang__) && __has_include_next(<stdatomic.h>)
-      with C7780 + C1017; the patch nests the test, keeping upstream's branch
-      choice. First applied to the win-x64 and win-arm64 builds of 2026-11-19.
-      The file's own header says what it fixes, the upstream status and when
-      it can be dropped.
+  002-x86-emu-edge-extra-row.patch
+      Upstream's own commit cb287e9 (2026-12-16), newer than the vendored 1.5.5:
+      the x86 emu_edge functions wrote one extra row below the block. Affects the
+      x64 builds only. Drop it when the snapshot is bumped past that commit.
 
-Until then (2026-08-28 to 2026-11-18) the folder was empty and the vendored
-snapshot in ../dav1d/ built as-is for every runtime identifier; it still does
-for everything except MSVC 19.52 and later.
+(001-msvc-1952-has-include-next.patch, for MSVC 19.52, was dropped with the move
+to 1.5.5, which fixes the same thing itself.)
 
 WHY THE FOLDER EXISTS ANYWAY
 --------------------------------------------------------------------------------

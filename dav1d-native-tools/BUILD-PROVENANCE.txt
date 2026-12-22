@@ -14,21 +14,21 @@ section here is updated from that build's output/<rid>/BUILD-INFO.txt.
 Common to every entry below
 --------------------------------------------------------------------------------
   Source          : dav1d-native-tools/dav1d/ - vendored upstream snapshot
-  dav1d version   : 1.5.4  (git describe 1.5.4-1-g52b9d3d3)
-  dav1d commit    : 52b9d3d3ec525f5a20849145fa0e879d585f4911
+  dav1d version   : 1.5.5, vendored 2026-12-21 (it replaced 1.5.4-1-g52b9d3d3)
+  dav1d commit    : 6c7bee685677fd997a431302be4fea8ea4017606
+                    *** osx-arm64, osx-x64, win-x64, win-arm64: the entries below
+                    *** are still builds of the OLD source, 1.5.4-1-g52b9d3d3.
+                    *** Rebuild all four before publishing: a package never mixes
+                    *** old and new dav1d.
   API version     : 7.0.0  -> Linux soname libdav1d.so.7; Android libdav1d.so
   Licence         : BSD-2-Clause (dav1d/COPYING, shipped as LICENSE-Dav1d.txt beside every
                     binary; see ../THIRD-PARTY-NOTICES.txt)
-  Patches applied : the vendored source in dav1d/ is unmodified upstream. ONE
-                    patch exists since 2026-11-19 -
-                    patches/001-msvc-1952-has-include-next.patch, needed by MSVC
-                    19.52 (Visual Studio 2026 18.12) on Windows. It changes only
-                    include/compat/msvc/stdatomic.h, which only MSVC-syntax
-                    Windows builds compile. The win-* entries below were built
-                    with it; every entry built before 2026-11-19 (linux-*,
-                    android-*, osx-*) predates it and was built from the
-                    unpatched tree - which is the same code for those platforms,
-                    since none of them compiles that header.
+  Patches applied : the vendored source in dav1d/ is unmodified upstream.
+                    patches/002-x86-emu-edge-extra-row.patch (upstream's own later
+                    fix cb287e9) is applied to the scratch copy of every 1.5.5
+                    build; it changes x86 assembly only. The 2026-11-19 Windows
+                    builds of 1.5.4 used patches/001-msvc-1952-has-include-next
+                    .patch instead, which 1.5.5 no longer needs.
   meson options   : --buildtype=release -Ddefault_library=shared -Dbitdepths=8,16
                     -Denable_asm=true -Denable_tools=true -Denable_tests=false
                     -Denable_examples=false -Dxxhash_muxer=disabled
@@ -115,10 +115,9 @@ were added, on the then-shipped binaries and on the build images' compilers:
 
 WHICH SHIPPED BINARIES CARRY THE FLAGS
   linux-x64, linux-arm64, linux-riscv64
-                 YES - rebuilt and adopted 2026-11-07 (entries below)
+                 YES (entries below)
   android-arm64, android-x64
-                 YES - rebuilt and adopted 2026-11-07 after device gates (entry
-                 below; the older 2026-09-28 Android entry is the superseded build)
+                 YES (entries below; the 2026-09-28 Android entry is a superseded build)
   osx-arm64, osx-x64
                  YES - rebuilt on the Mac and adopted 2026-11-15 (entries below;
                  osx-x64 needed a one-line gate fix in macos/build-common.sh,
@@ -132,149 +131,109 @@ WHICH SHIPPED BINARIES CARRY THE FLAGS
 
 
 ================================================================================
-linux-x64                                                BUILT + PASSED (HARDENED)
+linux-x64                                               BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-08 00:03 UTC (2026-11-07 local)
+Built            : 2026-12-22 05:20:08 UTC
 Built by         : linux/build.sh x64 -> container-build.sh
-Build host       : Dell Precision 7770, LMDE 7, x86_64, podman 5.4.2
-Duration         : 14s inside the container
-Reproducibility  : built twice from scratch the same day; byte-identical
-                   stripped and unstripped libraries both times
-Network          : DISABLED (--network none; only the loopback interface existed)
+Build host       : Dell Precision 7770, LMDE 7, x86_64, podman
+Network          : DISABLED (--network none)
 Derived image    : codebrix-dav1d-build-x86_64
-Base image       : quay.io/pypa/manylinux_2_28_x86_64:2026.07.19-1
+Base image       : quay.io/pypa/manylinux_2_28_x86_64
                    @sha256:a61875a2f84cab7df8de222ff12cabc08ff86eb4ad402ac90ba7bdaed9600cca
-Container OS     : AlmaLinux 8.10 (Cerulean Leopard), glibc 2.28
-Compiler         : gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)
-Assembler        : GNU as 2.41-4.el8_10.1
-nasm             : NASM 2.15.03
-meson / ninja    : 1.12.0 / 1.13.0 (pinned)
-
+Container OS     : AlmaLinux 8.10 (Cerulean Leopard), ldd (GNU libc) 2.28
+Compiler         : cc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)
+Assembler        : GNU assembler version 2.41-4.el8_10.1
+nasm             : NASM version 2.15.03 compiled on May 20 2021
+meson / ninja    : 1.12.0 / 1.13.0.git.kitware.jobserver-pipe-1
+Source           : dav1d 1.5.5 + patches/002-x86-emu-edge-extra-row.patch
 c_args           : -fstack-protector-strong -D_FORTIFY_SOURCE=2
 c_link_args      : -Wl,-z,relro -Wl,-z,now
 
 File             : libdav1d.so       SONAME libdav1d.so.7
-Size (stripped)  : 2,090,992 bytes
-Size (unstripped): 2,968,856 bytes
-Size (xz staged) : 670,512 bytes
-SHA256           : 12492826b35b027ad6406b602af348f51c9eecd4fcb0f414df97bf502570e958
-SHA256 unstripped: 4d8fefd70e3af638b89e24496e590d0bb4040fc243eec485158a26425ed1e53b
-Build ID         : 6bf236a21bab8507ccc7c9a3d2b3037206deacea (stripped and unstripped)
-glibc floor      : 2.14  (ceiling 2.28) - the new imports are GLIBC_2.3.4/2.4
+Size (stripped)  : 2099184 bytes
+Size (unstripped): 2980192 bytes
+SHA256           : 61f544cb496cfc14a3fed76d6430dc6472ed0c8337a9a87fa2153238dd00a514
+SHA256 unstripped: ee67187c248f899c12fa81cfab10e4c0cd1658dd5ce9b9267108a3570ecd9b42
+Build ID         : 971b844c5694d1ef34f3e29b777a397455defe64 (stripped and unstripped)
+glibc floor      : 2.14 (allowed <= 2.28)
 Dynamic deps     : libc.so.6 libdl.so.2 libpthread.so.0
-Hardening        : PT_GNU_RELRO + DT_FLAGS BIND_NOW + DT_FLAGS_1 NOW (full
-                   RELRO); imports __stack_chk_fail, __memcpy_chk,
-                   __vfprintf_chk (vfprintf is no longer imported)
-Exports          : identical to the previous (unhardened) build - the same 20
-                   dynamic symbols, compared with nm -D --defined-only
-Configure check  : meson configured with and without the hardening flags
-                   produced an identical config.h, config.asm and set of
-                   compiler/function/header check results
-SIMD present     : yes - the same AVX2/SSSE3/SSE4 symbol count as the previous
-                   build in the unstripped binary
-Gate             : architecture ok, 17/17 exports, ldd -r clean, glibc floor ok,
-                   hardening ok, smoke test passed (API 7.0.0, decoder opened
-                   and closed), 7/7 conformance decodes matched
-Adopted into runtimes/linux-x64/native/ : YES, 2026-11-07, with dav1d's COPYING
-                   beside it as LICENSE-Dav1d.txt (unchanged), and its
-                   unstripped twin in unstripped/linux-x64/
-Replaces         : the 2026-08-29 unhardened build, sha256 3084497b81ea9928c6ce
-                   be19d8fd88ae0ab56dfa05594624fb9e7c71a41dbf71
+Hardening        : PT_GNU_RELRO + BIND_NOW (full RELRO), __stack_chk_fail,
+                   fortified: __memcpy_chk __vfprintf_chk
+Gate             : PASSED - architecture, 17/17 exports, ldd -r, glibc floor,
+                   hardening, smoke test (API 7.0.0), 7/7 conformance decodes
+Adopted into runtimes/linux-x64/native/ : YES, 2026-12-21, with LICENSE-Dav1d.txt
+                   beside it and its unstripped twin in unstripped/linux-x64/
 
 
 ================================================================================
-linux-arm64                                                        BUILT + PASSED (HARDENED)
+linux-arm64                                             BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-08 00:21 UTC (2026-11-07 local)
+Built            : 2026-12-22 05:20:22 UTC
 Built by         : linux/build.sh arm64 -> container-build.sh
-Build host       : the same x86_64 laptop, under qemu-user emulation (qemu 10.0)
-Duration         : 130s inside the container
+Build host       : Dell Precision 7770, LMDE 7, x86_64, podman, under qemu-user emulation
 Network          : DISABLED (--network none)
 Derived image    : codebrix-dav1d-build-aarch64
-Base image       : quay.io/pypa/manylinux_2_28_aarch64:2026.07.19-1
+Base image       : quay.io/pypa/manylinux_2_28_aarch64
                    @sha256:162c81dfd3efc710732a571717d3c916a6945ebf279e879ddee3243af96fe46f
-Container OS     : AlmaLinux 8.10 (Cerulean Leopard), glibc 2.28
-Compiler         : gcc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)
-Assembler        : GNU as 2.41-4.el8_10.1
-nasm             : not used (x86 only)
-meson / ninja    : 1.12.0 / 1.13.0 (pinned)
+Container OS     : AlmaLinux 8.10 (Cerulean Leopard), ldd (GNU libc) 2.28
+Compiler         : cc (GCC) 14.2.1 20250110 (Red Hat 14.2.1-11)
+Assembler        : GNU assembler version 2.41-4.el8_10.1
+meson / ninja    : 1.12.0 / 1.13.0.git.kitware.jobserver-pipe-1
+Source           : dav1d 1.5.5 + patches/002-x86-emu-edge-extra-row.patch
+c_args           : -fstack-protector-strong -D_FORTIFY_SOURCE=2
+c_link_args      : -Wl,-z,relro -Wl,-z,now
 
 File             : libdav1d.so       SONAME libdav1d.so.7
-Size (stripped)  : 919,568 bytes
-Size (unstripped): 1,030,720 bytes
-Size (xz staged) : 302,572 bytes
-SHA256           : 8e9c945193931925292cd7a3cd5904ce35fd310853aa808e677db17cfa009658
-SHA256 unstripped: dc80a77efdc83b3576efc8caf03c8b57f8b570902933b3aa5c0955aa332aa0eb
-Build ID         : e058e680b85b0623f52db9343532d240e82318e9 (stripped and unstripped)
-glibc floor      : 2.17  (ceiling 2.28)
-Hardening        : PT_GNU_RELRO + BIND_NOW + FLAGS_1 NOW (full RELRO); imports
-                   __stack_chk_fail, __stack_chk_guard, __memcpy_chk, __vfprintf_chk;
-                   c_args -fstack-protector-strong -D_FORTIFY_SOURCE=2
-Exports          : identical to the previous (unhardened) build, compared with
-                   nm -D --defined-only
-Dynamic deps     : libc.so.6 libdl.so.2 libpthread.so.0
-SIMD present     : yes - 1,438 NEON symbols including dotprod and i8mm variants
-Gate             : architecture ok, 17/17 exports, ldd -r clean, glibc floor ok,
-                   hardening ok (RELRO, BIND_NOW, __stack_chk_fail, _chk imports),
-                   smoke test passed UNDER EMULATION (the library really ran),
-                   7/7 conformance decodes matched, identical to linux-x64
-Note             : emulation exercises the NEON code paths, but qemu is not
-                   silicon. Running the managed test suite on real arm64
-                   hardware remains worth doing before a release.
-Adopted into runtimes/linux-arm64/native/ : YES, 2026-11-07, with dav1d's
-                   COPYING beside it as LICENSE-Dav1d.txt
+Size (stripped)  : 919568 bytes
+Size (unstripped): 1031056 bytes
+SHA256           : d15515360c221eac9b2454bfb0bde24c8ad7c6ec85779a10f3b897eae31b21c8
+SHA256 unstripped: afe75aaaabdcdf050b44c77babe1c37dc53724474a31a92ba46009e834f80165
+Build ID         : 3ddda1f6f4b449d43879bac56f16a3b5928235b1 (stripped and unstripped)
+glibc floor      : 2.17 (allowed <= 2.28)
+Dynamic deps     : ld-linux-aarch64.so.1 libc.so.6 libdl.so.2 libpthread.so.0
+Hardening        : PT_GNU_RELRO + BIND_NOW (full RELRO), __stack_chk_fail,
+                   fortified: __memcpy_chk __vfprintf_chk
+Gate             : PASSED - architecture, 17/17 exports, ldd -r, glibc floor,
+                   hardening, smoke test (API 7.0.0), 7/7 conformance decodes
+Adopted into runtimes/linux-arm64/native/ : YES, 2026-12-21, with LICENSE-Dav1d.txt
+                   beside it and its unstripped twin in unstripped/linux-arm64/
 
 
 ================================================================================
 Replaces         : the 2026-08-29 unhardened build, sha256 120d0d6287df3c256ec56071d2fdf662b12ee1be746fd4ac961a5f639725d378
 
 
-linux-riscv64                                                      BUILT + PASSED (HARDENED)
+linux-riscv64                                           BUILT + PASSED (HARDENED)
 ================================================================================
-Built            : 2026-11-08 00:23 UTC (2026-11-07 local)
+Built            : 2026-12-22 05:21:30 UTC
 Built by         : linux/build.sh riscv64 -> container-build.sh
-Build host       : the same x86_64 laptop, under qemu-user emulation (qemu 10.0)
-Duration         : 156s inside the container
+Build host       : Dell Precision 7770, LMDE 7, x86_64, podman, under qemu-user emulation
 Network          : DISABLED (--network none)
 Derived image    : codebrix-dav1d-build-riscv64
-Base image       : quay.io/pypa/manylinux_2_39_riscv64:2026.07.19-1
+Base image       : quay.io/pypa/manylinux_2_39_riscv64
                    @sha256:04b3acc69a6cebb10ac1252587d202acce6445d91c783d3f92229bb2b2483069
-Container OS     : Rocky Linux 10.2 (Red Quartz), glibc 2.39
-Compiler         : gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
-Assembler        : GNU as 2.41-63.el10  - satisfies the >= 2.38 RVV requirement,
-                   PROVEN by assembling `.option arch, +v` when the derived image
-                   was built, not merely inferred from the version number
-nasm             : not used (x86 only)
-meson / ninja    : 1.12.0 / 1.13.0 (pinned)
+Container OS     : Rocky Linux 10.2 (Red Quartz), ldd (GNU libc) 2.39
+Compiler         : cc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4)
+Assembler        : GNU assembler version 2.41-63.el10
+meson / ninja    : 1.12.0 / 1.13.0.git.kitware.jobserver-pipe-1
+Source           : dav1d 1.5.5 + patches/002-x86-emu-edge-extra-row.patch
+c_args           : -fstack-protector-strong -D_FORTIFY_SOURCE=2
+c_link_args      : -Wl,-z,relro -Wl,-z,now
 
 File             : libdav1d.so       SONAME libdav1d.so.7
-Size (stripped)  : 635,392 bytes
-Size (unstripped): 707,800 bytes
-Size (xz staged) : 316,372 bytes
-SHA256           : 557dd0469bc9d62367cae39980330294a643b0c39bd9f4a26337f1795737ba55
-SHA256 unstripped: b9ea355ace92423ed3f1def6cd4d1fdd8568221e2a099f251e751bec5da6db22
-Build ID         : 92a3ca82a7f4dd91ee2c332d0099e329e3b76af0 (stripped and unstripped)
-glibc floor      : 2.34  (ceiling 2.39)
-Hardening        : PT_GNU_RELRO + BIND_NOW + FLAGS_1 NOW (full RELRO); imports
-                   __stack_chk_fail, __stack_chk_guard, __memcpy_chk, __vfprintf_chk;
-                   c_args -fstack-protector-strong -D_FORTIFY_SOURCE=2
-Exports          : identical to the previous (unhardened) build, compared with
-                   nm -D --defined-only
-Dynamic deps     : libc.so.6   (glibc 2.34+ folds libpthread and libdl into libc)
-SIMD present     : YES - 572 RVV symbols in the unstripped binary. -Denable_asm
-                   was NOT degraded for this architecture; the vector DSP code is
-                   in the shipped library.
-Gate             : architecture ok, 17/17 exports, ldd -r clean, glibc floor ok,
-                   hardening ok (RELRO, BIND_NOW, __stack_chk_fail, _chk imports),
-                   smoke test passed UNDER EMULATION, 7/7 conformance decodes
-                   matched, identical to linux-x64 and linux-arm64
-Note             : qemu 10 emulates RVV 1.0, so the vector paths did execute
-                   during the gate. Real RISC-V hardware is still the last word;
-                   the RVV code is selected at run time from AT_HWCAP plus
-                   dav1d_has_compliant_rvv(), so a board without V simply uses
-                   the scalar paths.
-Adopted into runtimes/linux-riscv64/native/ : YES, 2026-11-07, with dav1d's
-                   COPYING beside it as LICENSE-Dav1d.txt
+Size (stripped)  : 643664 bytes
+Size (unstripped): 717272 bytes
+SHA256           : d2555d5f5ca8c55dae0d299616d2d182311aad1919832713d0759e09db531a26
+SHA256 unstripped: cf0f3603cd799e05a6cfd5263e9b766ae4840d6467d15161eb6d4b7549be67ac
+Build ID         : e34496d0319bc1f164ac3339485d1a032f882790 (stripped and unstripped)
+glibc floor      : 2.34 (allowed <= 2.39)
+Dynamic deps     : ld-linux-riscv64-lp64d.so.1 libc.so.6
+Hardening        : PT_GNU_RELRO + BIND_NOW (full RELRO), __stack_chk_fail,
+                   fortified: __memcpy_chk __vfprintf_chk
+Gate             : PASSED - architecture, 17/17 exports, ldd -r, glibc floor,
+                   hardening, smoke test (API 7.0.0), 7/7 conformance decodes
+Adopted into runtimes/linux-riscv64/native/ : YES, 2026-12-21, with LICENSE-Dav1d.txt
+                   beside it and its unstripped twin in unstripped/linux-riscv64/
 
 
 ================================================================================
@@ -561,48 +520,37 @@ Replaces         : the 2026-08-29 15:58 UTC build (sha256 a823a1bc794c...3f27,
                    default plain -fstack-protector)
 
 ================================================================================
-android-arm64 and android-x64 - HARDENED REBUILD, ADOPTED 2026-11-07
+android-arm64 and android-x64 - dav1d 1.5.5
 ================================================================================
-Built            : 2026-11-08 UTC (2026-11-07 local), Linux x64 host, same offline
-                   container route, NDK 30.0.16248370, --network none, source
-                   unchanged (commit 52b9d3d3), now with the HARDENING flags
-                   (-fstack-protector-strong -D_FORTIFY_SOURCE=2 -z relro -z now).
+Built            : 2026-12-22 05:19 UTC (2026-12-21 local), Linux x64 host,
+                   android/build.py in the offline container (android/README.txt),
+                   NDK 30.0.16248370, --network none, dav1d 1.5.5 +
+                   patches/002-x86-emu-edge-extra-row.patch, hardening flags as above
 Static gates     : all passed for both ABIs (verify.py incl. PT_GNU_RELRO, BIND_NOW,
-                   __stack_chk_fail import; layout-check passed; 16 KB PT_LOAD
-                   alignment; exports identical to the replaced build).
-Hardening        : arm64 imports __stack_chk_fail and __memcpy_chk; x64 imports
-                   __stack_chk_fail only (no fortified imports).
-Device gates     : test-device.py, smoke test (API 7.0.0, open/close) and all seven
-                   EXPECTED.md5 decodes passed on each ABI, 2026-11-07:
-                   arm64 - Samsung Galaxy Tab S8 SM-X700, serial R52W207XQ1V,
-                     arm64-v8a, Android API 36, 4096-byte pages. NOTE: this is NOT
-                     the SM-G781U1 phone used for the earlier arm64 gate.
-                   x64   - HP 87FE laptop (192.168.86.225:5555), x86_64,
-                     Android 13/API 33, 4096-byte pages (same device as before).
-                   Execution with 16 KB pages remains untested (neither device
-                   offers it); static 16 KB alignment passed.
-                   The AndroidTests NuGet-consumer app was NOT re-run for these
-                   binaries at adoption time.
+                   __stack_chk_fail import, 17 exports, 16 KB PT_LOAD alignment;
+                   layout-check)
 
 android-arm64
 -------------
-Size stripped    : 767,920 bytes
-SHA256           : b5dea2b7e86c3ab83b9d0358174253c456021c55756d51eacced057aeba67586
-SHA256 unstripped: af2803b1acd34740e948aa0b4a200d66c9bf28a462147d586098bb7bab07b99a
-Build ID         : 540675ea38b3877aaed0fcacb6126849d867e83c
-Replaced         : 1d80a211eb0287e4c1261978d6f46111ef160cecd6b557b8420adde38bc9e955
+Size stripped    : 769128 bytes
+SHA256           : 9df6f3ee604777798e680489281c002470a285b43bbaa4f5c0b67e46bd588b42
+SHA256 unstripped: 8f544e995749a74b52a90e21d720a5cbb13548a0c205a4b8c2fc7a12ae6ebaa5
+Build ID         : 3588e541be825dc7a2f6fdea112c95ea7a943d53
+Device gate      : PASSED 2026-12-22 05:26 UTC, test-device.py on a Samsung Galaxy
+                   Tab S8 (SM-X700, Android API 36, 4096-byte pages): smoke test
+                   and all seven EXPECTED.md5 decodes
+Adopted          : YES, 2026-12-21, with its twin in unstripped/android-arm64/
 
 android-x64
 -----------
-Size stripped    : 1,679,544 bytes
-SHA256           : 65da1a096f4e1aad210a88ff4f06611d2b0fb80ecb76d7701efcbe672894cbd3
-SHA256 unstripped: a47e56ea73236ce9650d46389f3a612d5b7bffd86d2f1ddd2fd024c1566debc5
-Build ID         : 6ef111f4cb0179531b8337d19d6c9b5a27c2e99f
-Replaced         : 98c573f888a058c6a6a0033964de182050ab26635f7ae13347be758e2089101f
-
-Adopted          : YES, 2026-11-07: both stripped libraries plus LICENSE-Dav1d.txt
-                   under runtimes/android-<arch>/native/; same-build DWARF twins
-                   under unstripped/android-<arch>/.
+Size stripped    : 1682136 bytes
+SHA256           : 476a8ec09af952aff316e98c14ed9d40ce29566461ec27e8949baf2b36a71f20
+SHA256 unstripped: e60539ff3879b9861394111c00f33d7b14c6d4ac12148df410787f8c812f6498
+Build ID         : e9fd89cf2d52c4fef6f96f1098c07d34f2cd64d0
+Device gate      : PASSED 2026-12-22 05:38 UTC, test-device.py on an HP Laptop
+                   15-dy2xxx (model 87FE, Android API 33, 4096-byte pages): smoke
+                   test and all seven EXPECTED.md5 decodes
+Adopted          : YES, 2026-12-21, with its twin in unstripped/android-x64/
 
 ================================================================================
 android-arm64 and android-x64 - Android 13/API 33 minimum (SUPERSEDED 2026-11-07 build)

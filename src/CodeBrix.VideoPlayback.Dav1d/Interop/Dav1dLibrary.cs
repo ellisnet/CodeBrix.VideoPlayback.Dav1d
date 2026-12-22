@@ -56,7 +56,7 @@ internal static class Dav1dLibrary
         }
     }
 
-    /// <summary>The version string the loaded library reports, for example "1.5.4".</summary>
+    /// <summary>The version string the loaded library reports, for example "1.5.5".</summary>
     public static string Version
     {
         get

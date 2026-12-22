@@ -26,7 +26,7 @@ internal static class DeviceChecks
         }
         report.AppendLine($"{RuntimeInformation.RuntimeIdentifier}; {RuntimeInformation.FrameworkDescription}");
         CodeBrixVideoPlaybackDav1d.Register();
-        Require(CodeBrixVideoPlaybackDav1d.NativeVersion == "1.5.4", "Unexpected dav1d version");
+        Require(CodeBrixVideoPlaybackDav1d.NativeVersion == "1.5.5", "Unexpected dav1d version");
         Require(CodeBrixVideoPlaybackDav1d.NativeApiVersion == "7.0.0", "Unexpected dav1d API");
         report.AppendLine($"Loaded {CodeBrixVideoPlaybackDav1d.NativeVersion}: {CodeBrixVideoPlaybackDav1d.NativeLibraryPath}");
         foreach (string line in File.ReadLines(Path.Combine(directory, "vectors", "EXPECTED.md5")))

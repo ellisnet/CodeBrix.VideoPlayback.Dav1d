@@ -17,7 +17,7 @@ namespace CodeBrix.VideoPlayback.Dav1d.Interop;
 /// is per-platform and the test suite checks the value for the platform it is running on.
 /// </para>
 /// <para>
-/// Only the seven codes dav1d 1.5.4 actually returns are listed. Anything else is reported by its number.
+/// Only the seven codes dav1d 1.5.5 actually returns are listed. Anything else is reported by its number.
 /// </para>
 /// </remarks>
 internal static class Dav1dErrorCodes

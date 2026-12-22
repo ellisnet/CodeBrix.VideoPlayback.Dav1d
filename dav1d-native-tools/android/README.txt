@@ -3,7 +3,7 @@ Android dav1d native libraries - ARM64 and x64, Android 13/API 33 minimum
 ================================================================================
 
 The source is ../dav1d, the same unmodified vendored snapshot as the desktop
-builds (dav1d 1.5.4 plus commit 52b9d3d3, API 7.0.0). No patches are required.
+builds (dav1d 1.5.5, API 7.0.0), with ../patches applied to the scratch copy.
 build.py copies it to a temporary folder, builds and verifies each ABI, then
 removes the scratch tree. No source, tool, subproject or test data is downloaded
 during a build. Nothing in a dotnet build invokes this native build.

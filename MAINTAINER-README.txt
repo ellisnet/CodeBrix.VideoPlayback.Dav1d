@@ -216,8 +216,8 @@ CodeBrix.Audio ships no per-native licence file.)
 
 PROVENANCE / VENDORED SOURCES
 ================================================================================
-UPSTREAM dav1d: 1.5.4 plus one commit, 52b9d3d3ec525f5a20849145fa0e879d585f4911
-(2026-07-09, an aarch64 shared-library correctness fix). The full source snapshot
+UPSTREAM dav1d: 1.5.5, 6c7bee685677fd997a431302be4fea8ea4017606 (2026-11-16),
+plus one later upstream fix in dav1d-native-tools/patches/. The full source snapshot
 is in dav1d-native-tools/dav1d/ with its own UPSTREAM.txt and COPYING;
 dav1d-native-tools/BUILD-PROVENANCE.txt records how each native was built.
 Licence: BSD-2-Clause, "Copyright (c) 2018-2025, VideoLAN and dav1d authors".

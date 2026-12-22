@@ -67,9 +67,9 @@ FOLDER MAP
                           the exact copy command. Never edited - if a build ever
                           needs a change it goes in patches/
   patches/                local changes to the vendored source, applied at build
-                          time to a scratch copy. ONE patch since 2026-11-19:
-                          001-msvc-1952-has-include-next.patch, which MSVC
-                          19.52 needs on Windows (no effect elsewhere)
+                          time to a scratch copy. ONE patch:
+                          002-x86-emu-edge-extra-row.patch, an upstream fix
+                          newer than the vendored release (x64 only)
   test-vectors/           six small AV1 streams and the decode hashes every
                           build must reproduce. Synthetic, generated here, NOT
                           third-party content - see its README.txt
@@ -132,8 +132,8 @@ and nothing else is needed.
       HARDENED REBUILD, 2026-11-19: both Windows slices were rebuilt with the
       2026-11-07 hardening flags (/GS /guard:cf) on the same x64 machine, now
       Visual Studio 2026 18.12 / MSVC 19.52, and adopted - so all nine shipped
-      binaries now carry the hardening flags. MSVC 19.52 needed the first patch
-      in patches/ (Windows only). win-x64 passed the complete gate with Control
+      binaries now carry the hardening flags. MSVC 19.52 needed a patch then
+      (Windows only; dav1d 1.5.5 contains its own fix, so it is gone). win-x64 passed the complete gate with Control
       Flow Guard on; win-arm64 is again cross-built with its smoke test and
       conformance decodes UNRUN pending ARM64 hardware. <<<
 
@@ -181,14 +181,11 @@ name; see MAINTAINER-README.txt.
 
 THE VENDORED COMMIT
 --------------------------------------------------------------------------------
-  dav1d 1.5.4 plus one commit - git describe: 1.5.4-1-g52b9d3d3
-  commit 52b9d3d3ec525f5a20849145fa0e879d585f4911
-  ("aarch64: Always use PIC versions of the movrel macro", authored 2026-07-09)
+  dav1d 1.5.5, commit 6c7bee685677fd997a431302be4fea8ea4017606 (2026-11-16)
   API version 7.0.0.  BSD-2-Clause.
 
-The extra commit past the tag is an AArch64 shared-library correctness fix that
-matters for the ARM64 binaries. dav1d/UPSTREAM.txt explains the choice and
-records how to verify the snapshot against upstream.
+dav1d/UPSTREAM.txt explains the choice and records how to verify the snapshot
+against upstream. patches/ holds one later upstream fix.
 
 
 LICENCES AND NOTICES

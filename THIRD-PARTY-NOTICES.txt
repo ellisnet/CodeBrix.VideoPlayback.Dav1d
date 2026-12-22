@@ -41,19 +41,15 @@ WHAT WAS MODIFIED
     existing one: dav1d-native-tools/dav1d/UPSTREAM.txt, which records where the
     snapshot came from. dav1d-native-tools/patches/ exists for the day a build
     needs a source change - applied at build time to a scratch copy, never to
-    the snapshot. Since 2026-11-19 it holds ONE patch, so the two Windows
-    binaries are no longer built from plain upstream dav1d:
+    the snapshot. It holds ONE patch:
 
-      001-msvc-1952-has-include-next.patch
-          changes include/compat/msvc/stdatomic.h (a dav1d file, BSD-2-Clause,
-          VideoLAN and dav1d authors), which only MSVC-syntax Windows builds
-          compile. It splits the preprocessor test
-              #if defined(__clang__) && __has_include_next(<stdatomic.h>)
-          into a nested #if, because MSVC 19.52 rejects the undefined
-          function-like macro even behind a false &&. The branch selected is
-          the same as upstream's on every compiler. Applies to win-x64 and
-          win-arm64; the Linux, macOS and Android binaries do not compile the
-          file.
+      002-x86-emu-edge-extra-row.patch
+          dav1d's own commit cb287e9 (Ronald S. Bultje, 2026-12-16), newer than
+          the vendored release: one instruction in each of four x86 assembly
+          files (src/x86/mc_sse.asm, mc_avx2.asm, mc16_sse.asm, mc16_avx2.asm;
+          BSD-2-Clause, VideoLAN and dav1d authors), so that emu_edge does not
+          write an extra row. Applies to the x64 binaries; the ARM64 and RISC-V
+          binaries do not contain those files.
 
 WHAT IS NOT THIRD-PARTY, AND IS DELIBERATELY ABSENT FROM THIS FILE
     dav1d-native-tools/test-vectors/*.ivf - the six AV1 conformance streams the
@@ -79,12 +75,9 @@ binaries incorporated INTO this repository.
 Project:    dav1d - a small and fast AV1 decoder
 Source URL: https://code.videolan.org/videolan/dav1d
 Mirror:     https://github.com/videolan/dav1d
-Version:    1.5.4  (git describe: 1.5.4-1-g52b9d3d3 - the 1.5.4 tag plus one
-            commit, an AArch64 shared-library correctness fix that matters for
-            the ARM64 binaries this package ships)
-Commit:     52b9d3d3ec525f5a20849145fa0e879d585f4911
-            "aarch64: Always use PIC versions of the movrel macro"
-            authored 2026-07-09, committed 2026-08-14
+Version:    1.5.5
+Commit:     6c7bee685677fd997a431302be4fea8ea4017606
+            "NEWS for 1.5.5", 2026-11-16
 API:        7.0.0 (include/dav1d/version.h) -> soname libdav1d.so.7
 Licence:    BSD-2-Clause (upstream file: COPYING)
 Vendored:   dav1d-native-tools/dav1d/  (complete tree; see UPSTREAM.txt)
@@ -103,6 +96,7 @@ BSD-2-Clause terms below:
     James Almer                           Mohd Zaid
     Arm Limited                           Sungjoon Moon
     Loongson Technology Corporation Limited
+    Najmus Sakib Afsan
     The rav1e contributors
         (in src/x86/itx16_sse.asm and src/x86/cdef16_sse.asm, which carry a
          "Copyright (c) 2017-2021, The rav1e contributors" line alongside the
@@ -145,9 +139,8 @@ WHAT IS PRESENT IN THE SNAPSHOT BUT NOT COMPILED INTO ANY SHIPPED BINARY
       3 and 4 below.
 
 MODIFICATIONS
-    One build-time patch, for the Windows binaries only:
-    dav1d-native-tools/patches/001-msvc-1952-has-include-next.patch (a
-    preprocessor-only change to include/compat/msvc/stdatomic.h). The vendored
+    One build-time patch, upstream's own, affecting the x64 binaries only:
+    dav1d-native-tools/patches/002-x86-emu-edge-extra-row.patch. The vendored
     snapshot itself is unmodified. See "WHAT WAS MODIFIED" above.
 
 ----- dav1d licence (BSD-2-Clause), reproduced verbatim from COPYING -----

@@ -45,7 +45,8 @@ executed before that day.
       undefined __has_include_next(...) in dav1d's
       include/compat/msvc/stdatomic.h from warning C4067 into error C7780 +
       C1017, so win-x64 did not compile at all without it. The patch keeps
-      upstream's branch choice; see its header.
+      upstream's branch choice. (dav1d 1.5.5 contains its own fix, so the
+      patch was removed with the move to 1.5.5.)
     * C:\Strawberry\c\bin OFF THE PATH. Strawberry Perl's MinGW folder holds a
       ccache.exe, and meson automatically wraps the compiler with any ccache
       it finds on PATH ("C compiler for the host machine:
@@ -164,7 +165,7 @@ can tell "newer than what worked" from "older than what worked".
      touches only the user value and has no length limit.
 
      ON NASM 3.x. 3.02 is a major version newer than the 2.15.03 used for
-     linux-x64, and newer than dav1d 1.5.4 itself. It was chosen deliberately,
+     linux-x64, and newer than the dav1d release it first built. It was chosen deliberately,
      to match what macos/ used for osx-x64, and it assembled dav1d's x86 SIMD
      without complaint: all seven conformance decodes matched. dav1d's own floor
      check (meson.build, out[2].version_compare('<2.14')) compares numerically

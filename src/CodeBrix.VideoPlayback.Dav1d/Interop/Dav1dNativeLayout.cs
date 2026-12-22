@@ -6,7 +6,7 @@ namespace CodeBrix.VideoPlayback.Dav1d.Interop;
 /// <remarks>
 /// <para>
 /// Every value here was read out of a C program compiled against the exact headers vendored in
-/// <c>dav1d-native-tools/dav1d/include/dav1d</c> - dav1d 1.5.4, API 7.0.0 - with <c>sizeof</c> and
+/// <c>dav1d-native-tools/dav1d/include/dav1d</c> - dav1d 1.5.5, API 7.0.0 - with <c>sizeof</c> and
 /// <c>offsetof</c>. They are the same on every platform this package ships a native for: all nine use the
 /// LP64 or LLVM Windows 64-bit model in which <c>int</c> and <c>enum</c> are four bytes and a pointer is
 /// eight, and none of the declarations here contain a <c>long</c>.
@@ -24,7 +24,7 @@ internal static class Dav1dNativeLayout
     public const int ApiVersionMajor = 7;
 
     /// <summary>The upstream version string the vendored source produces.</summary>
-    public const string ExpectedVersion = "1.5.4";
+    public const string ExpectedVersion = "1.5.5";
 
     /// <summary>The alignment and tail padding dav1d requires of every picture plane, in bytes.</summary>
     public const int PictureAlignment = 64;

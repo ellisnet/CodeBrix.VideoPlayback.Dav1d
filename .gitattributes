@@ -1,0 +1,37 @@
+# Line endings: LF, everywhere, on every platform.
+#
+# This repository is developed on Linux, macOS and Windows. Without this file a
+# Windows checkout (core.autocrlf=true) rewrites every text file to CRLF: the
+# vendored source and the patches applied to it, the shell scripts, and the
+# licence texts that ship beside each native library all change under it. The
+# committed blobs are LF; these rules only stop a checkout from changing them.
+#
+# ORDER MATTERS: git applies the LAST matching line.
+* text=auto eol=lf
+
+# Never touched by newline translation, wherever they live.
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.so    binary
+*.dylib binary
+*.dll   binary
+*.pdb   binary
+*.a     binary
+*.lib   binary
+*.nupkg binary
+*.xz    binary
+*.gz    binary
+*.zip   binary
+*.ivf   binary
+*.webm  binary
+*.cbv   binary
+*.ogg   binary
+*.wav   binary
+**/*.dSYM/Contents/Resources/DWARF/** binary
+
+# Kept byte for byte: the vendored upstream source and its patches, and
+# everything packed into the NuGet package beside the native libraries.
+dav1d-native-tools/dav1d/**                      -text
+dav1d-native-tools/patches/*.patch               -text
+src/CodeBrix.VideoPlayback.Dav1d/runtimes/**     -text
