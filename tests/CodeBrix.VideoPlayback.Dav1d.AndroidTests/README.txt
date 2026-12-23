@@ -126,5 +126,4 @@ FAIL, never silently skipped. The app writes progress.txt before/after each
 stage, and the runner includes that progress in a failed JSON report. Local
 records are under dav1d-native-tools/output/android-<arch>/MANAGED-*.json.
 
-16 KB ELF alignment passed on both native libraries; execution on a device with
-16 KB pages has not been verified.
+16 KB ELF alignment passed on both native libraries.

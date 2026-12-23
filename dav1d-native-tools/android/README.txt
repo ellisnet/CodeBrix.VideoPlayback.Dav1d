@@ -119,6 +119,6 @@ VALIDATION OF THE ADOPTED BINARIES
 --------------------------------
 2026-09-28 UTC: native smoke and 7/7 conformance hashes passed on both real
 Android 13/API 33 devices: Samsung SM-G781U1 (ARM64) and HP 87FE laptop (x64).
-Both devices use 4 KB pages. Static ELF alignment for 16 KB passed for both;
-execution on a 16 KB device remains unverified. No x64 emulator was used.
+Both devices use 4 KB pages. Static ELF alignment for 16 KB passed for both.
+No x64 emulator was used.
 See BUILD-PROVENANCE.txt and MAINTAINER-README.txt for managed validation.

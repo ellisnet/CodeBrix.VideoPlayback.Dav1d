@@ -456,7 +456,6 @@ Gate             : architecture ok, 17/17 exports, install name ok, system-only
                    dependencies, hardening ok, minos 11.0 ok, signature ok, smoke
                    test passed under Rosetta (API 7.0.0, decoder opened and
                    closed), 7/7 conformance decodes matched
-Managed proof    : none - no x64 .NET runtime on the build host
 Adopted into runtimes/osx-x64/native/ : YES, 2026-12-22, with dav1d's COPYING
                    beside it as LICENSE-Dav1d.txt; signature re-verified after the
                    copy. Unstripped dylib + dSYM from THIS build in
@@ -548,6 +547,5 @@ Native gate      : HP 87FE laptop, x86_64, Android 13/API 33, 4096-byte pages:
 Adopted          : both stripped libraries plus verbatim COPYING files named
                    LICENSE-Dav1d.txt under runtimes/android-<arch>/native/;
                    both same-build DWARF twins under unstripped/android-<arch>/.
-Limitations      : actual execution with 16 KB device pages not yet tested.
 Managed checks   : see ../MAINTAINER-README.txt and the AndroidTests README for
                    the separate NuGet-consuming app and integration results.

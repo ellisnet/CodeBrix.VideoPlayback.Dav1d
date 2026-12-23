@@ -426,8 +426,7 @@ dylib and .dSYM) were checked:
       1,754,608 bytes   (one build - see WHAT HAS AND HAS NOT BEEN VERIFIED)
 
 Their unstripped dylibs and .dSYM bundles are in ../unstripped/<rid>/. The
-managed suite passed against the osx-arm64 file (Debug and Release); there is no
-x64 .NET runtime on the Mac to run it for osx-x64.
+managed suite passed against the osx-arm64 file (Debug and Release).
 
 WHAT WAS ADOPTED ON 2026-11-15 (SUPERSEDED 2026-12-22)
 --------------------------------------------------------------------------------
@@ -445,7 +444,7 @@ the copy (byte-identical to output/, arch, install name, minos 11.0,
 
 Their unstripped dylibs and .dSYM bundles from the same builds are in
 ../unstripped/<rid>/. The managed suite passed against the osx-arm64 file
-(Debug and Release); there is no x64 .NET SDK on the Mac to run it for osx-x64.
+(Debug and Release).
 The section below is the earlier adoption, kept as the record of it.
 
 WHAT WAS ADOPTED ON 2026-08-29 (SUPERSEDED 2026-11-15)

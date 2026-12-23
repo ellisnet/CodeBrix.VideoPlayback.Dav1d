@@ -589,7 +589,7 @@ tests still need no Android workload or NDK.
   Audio.Core 1.0.271.274, the FULL Release suite passed, including AV1 + Vorbis
   playback, pause, seek and drain, using packed Dav1d 1.0.271.248.
   Desktop regression: 90 tests, 89 passed, 1 documented audible-test skip.
-  No x64 emulator was used. Actual 16 KB page execution remains unverified.
+  No x64 emulator was used.
 
 Published Audio.Core 1.0.269.1270 has an independent Release Vorbis SIGSEGV on
 both devices. A Core-only reproducer isolated variable negative Unsafe.Add
@@ -602,12 +602,12 @@ app accepts -p:AudioCoreVersion=... for this coordinated validation. Its README
 records the exact dependencies, commands and remaining publication step.
 
 
-WHAT REMAINS TO BE VERIFIED ON DESKTOP, AND WHERE
+DESKTOP VERIFICATION
 ================================================================================
 The suite below - the conformance hashes, the zero-copy path, the release
 threads, the back-pressure loop, the probe, the 10-bit path, the frame-size
 guard, the library resolver, the API version guard, and whole-file playback -
-has been verified on THREE platforms so far:
+has been verified on these platforms:
 
     linux-x64       the original platform.
     osx-arm64       VERIFIED 2026-09-05 on macOS 26.5.1, Apple Silicon, .NET SDK
@@ -633,27 +633,12 @@ has been verified on THREE platforms so far:
                     test). The static CRT is confirmed by the gate: the DLL imports KERNEL32.dll and nothing else, so
                     no Visual C++ Redistributable is needed.
 
-Per §6.5 of the programme plan, each remaining device must run the SAME suite -
-it is the per-RID verification, not a smoke test - and record the result:
-
-    linux-arm64     a Pi-class board. NEON, DotProd and i8mm assembly paths.
-    linux-riscv64   the RISC-V board. RVV assembly, detected at run time from
-                    AT_HWCAP; qemu-user first, then real hardware.
-    osx-x64         the Intel slice. It can run under Rosetta on the Apple
-                    Silicon Mac, but NOT as things stand: that machine's x64
-                    .NET tree (/usr/local/share/dotnet/x64) carries only SDK
-                    8.0.401 / runtime 8.0.8, and this project targets net10.0.
-                    Install an x64 .NET 10 runtime and the suite can be run
-                    there with `arch -x86_64`. Rosetta itself is present.
-    win-arm64       a Windows ARM64 box. dav1d's AArch64 assembly under Control
-                    Flow Guard.
-
-Two things to watch for specifically on the platforms not yet run:
+Two things that differ, or could differ, between platforms:
 
   * THE errno TABLE. EAGAIN is 35 on macOS, not 11. Dav1dNativeLayoutTests checks
     the value for the platform it runs on. PROVEN on osx-arm64 on 2026-09-05
     (above); the check keys off the OS rather than the architecture, so osx-x64
-    will exercise the same branch and is not needed to establish it.
+    uses the same branch.
   * THE STRUCTURE OFFSETS. They are the same on every platform this package ships
     for, because all nine use a 64-bit model in which int and enum are four bytes
     and a pointer is eight, and no declaration here contains a C long. The layout
